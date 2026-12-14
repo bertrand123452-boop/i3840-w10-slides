@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我選了變頻冷氣：三輪整理｜W10 動畫簡報</title>
+<link rel="stylesheet" href="reveal/dist/reveal.css">
+<style>
+  :root{
+    --paper:#EDF0F1; --ink:#0E1A1F; --acc:#0C6B68; --dim:#4E6167;
+    --panel:#F7F9F9; --stamp:#B23A2E;
+  }
+  html,body{ background:var(--paper); margin:0; }
+  .reveal{ font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink); }
+
+  .reveal .slides > section.pg{
+    display:flex !important; flex-direction:column;
+    height:900px !important; box-sizing:border-box;
+    padding:46px 96px 34px; text-align:left; background:var(--paper);
+  }
+  .hd{ display:flex; justify-content:space-between; align-items:baseline; gap:24px;
+       border-bottom:2px solid var(--ink); padding-bottom:12px; flex:0 0 auto; }
+  .tag{ font-size:36px; letter-spacing:.1em; color:var(--acc); font-weight:700; order:-1; }
+  .pno{ font-size:36px; color:var(--dim); letter-spacing:.06em; order:-2; }
+  .main{ flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; min-height:0; }
+  .ft{ flex:0 0 auto; border-top:2px solid var(--ink); padding-top:10px; display:flex;
+       justify-content:space-between; font-size:35px; color:var(--dim); }
+
+  h1.t{ font-size:72px; line-height:1.18; font-weight:800; letter-spacing:-.01em; margin:0; }
+  .lbl{ font-size:36px; font-weight:700; color:var(--acc); letter-spacing:.04em; margin:0; }
+  .note{ font-size:36px; color:var(--dim); line-height:1.5; margin:0; }
+  .mark{ color:var(--acc); font-weight:800; }
+
+  .who{ font-size:50px; line-height:1.45; color:var(--dim); margin:0; font-weight:500; }
+  .hero{ font-size:120px; line-height:1.05; font-weight:800; letter-spacing:-.03em; margin:0; }
+  .why{ font-size:46px; line-height:1.5; margin:0; }
+  .hl{ background:linear-gradient(transparent 60%, rgba(12,107,104,.22) 60%); font-weight:700; }
+
+  .art{ width:270px; color:var(--ink); flex:0 0 auto; }
+  .art svg{ width:100%; height:auto; display:block; }
+  .air{ animation:air 3.2s ease-in-out infinite; }
+  @keyframes air{ 0%,100%{opacity:.25; transform:translateX(0);} 50%{opacity:.9; transform:translateX(6px);} }
+
+  .row{ display:flex; gap:56px; align-items:center; }
+  .quote{ font-size:58px; line-height:1.35; font-weight:700; letter-spacing:-.01em; margin:0; }
+  .quote.sm{ font-size:46px; line-height:1.45; font-weight:600; }
+
+  .board{ display:grid; gap:18px; }
+  .board.row4{ grid-template-columns:repeat(4,1fr); }
+  .board .panel{
+    position:relative; background:var(--panel); border:2px solid var(--ink);
+    border-radius:4px; padding:18px 10px 12px; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:8px; box-sizing:border-box;
+  }
+  .board .panel .pn{ position:absolute; top:6px; left:12px; font-size:36px; color:var(--acc); font-weight:800; }
+  .board .panel svg{ width:64px; height:64px; color:var(--ink); }
+  .board .panel .pl{ font-size:35px; line-height:1.28; margin:0; text-align:center; color:var(--ink); }
+  .board .panel .mk{ position:absolute; top:12px; right:12px; font-size:40px; font-weight:800; color:var(--acc); }
+  .board .panel.changed{ border-color:var(--acc); background:#fff; }
+
+  .stamp{
+    position:absolute; right:8px; top:8px; transform:rotate(-8deg);
+    border:4px solid var(--stamp); color:var(--stamp); background:rgba(237,240,241,.95);
+    font-size:36px; font-weight:900; letter-spacing:.08em; padding:0 10px 2px; line-height:1.25;
+    white-space:nowrap;
+  }
+
+  .roles{ display:flex; flex-direction:column; gap:14px; }
+  .role{ display:grid; grid-template-columns:150px 1fr; gap:22px; align-items:start; }
+  .role .rn{ font-size:40px; font-weight:800; color:var(--acc); letter-spacing:.05em; }
+  .role .rt{ font-size:38px; line-height:1.35; margin:0; font-weight:600; }
+  .role .re{ font-size:35px; line-height:1.35; margin:4px 0 0; color:var(--dim); }
+
+  .cluster{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .cluster .q{ font-size:35px; font-weight:700; line-height:1.35;
+    border:2px solid var(--ink); background:var(--panel); padding:14px 16px; }
+  .down{ text-align:center; font-size:40px; color:var(--acc); line-height:1; margin:14px 0 16px; }
+
+  .insight{ font-size:56px; line-height:1.3; font-weight:800; letter-spacing:-.01em; margin:0; }
+  .hmw{ font-size:42px; line-height:1.5; margin:0; }
+  .hmw .u{ border-bottom:3px solid var(--acc); }
+
+  .two{ display:grid; grid-template-columns:1fr 1fr; gap:44px; }
+  .k{ font-size:36px; font-weight:700; color:var(--acc); letter-spacing:.04em; margin:0 0 4px; }
+  .k2{ font-size:36px; font-weight:800; color:var(--acc); letter-spacing:.04em; margin-right:10px; }
+  .v{ font-size:36px; line-height:1.42; margin:0; }
+  .next{ border-top:2px solid var(--ink); padding-top:12px; }
+
+  /* 第 6、7 頁共用的底部四格：同一個錨點、同一個尺寸 */
+  .grid-anchor{ position:absolute; left:96px; right:96px; bottom:96px; }
+  .has-grid .main{ padding-bottom:163px; }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+  <!-- 1 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">01　起點</div>
+      <div class="pno">1 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="row">
+        <div class="art fragment" data-fragment-index="0">
+          <svg viewBox="0 0 220 200" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="18" y="40" width="150" height="54" rx="10"/>
+            <path d="M30 78h126"/>
+            <circle cx="152" cy="58" r="6" fill="#0C6B68" stroke="none"/>
+            <path class="air" d="M52 104c-5 12-5 22 0 32"/>
+            <path class="air" d="M92 106c-5 14-5 26 0 38"/>
+            <path class="air" d="M132 104c-5 12-5 22 0 32"/>
+            <rect x="150" y="118" width="52" height="70" rx="8"/>
+            <rect x="160" y="128" width="32" height="26" rx="3"/>
+            <path d="M166 136h20"/>
+            <circle cx="176" cy="172" r="6"/>
+          </svg>
+        </div>
+
+        <div class="fragment" data-fragment-index="1">
+          <p class="who">我是地表最強那間 AI 公司<br>前瞻應用中心的主管。</p>
+          <p class="note" style="font-size:36px; margin-top:12px;">任務是讓更多人第一次用到 AI。</p>
+        </div>
+      </div>
+
+      <div class="fragment" data-fragment-index="2" style="margin-top:34px;">
+        <h1 class="hero">我選了<span class="mark">變頻冷氣</span></h1>
+        <p class="why" style="margin-top:22px;">我把冷氣切成暖氣，只看了遙控器畫面，<br>還是不確定有沒有切換成功。</p>
+      </div>
+    </div>
+
+    <div class="ft"><span>I3840 人機互動　W10</span><span>2026.12.15</span></div>
+    <aside class="notes">
+      講稿（約 25 秒）：「我是地表最強那間 AI 公司前瞻應用中心的主管，任務是讓更多人第一次用到 AI。我選了變頻冷氣：我把冷氣切成暖氣，只看了遙控器畫面，還是不確定有沒有切換成功。按下去之後有沒有真的變，不該用猜的。」
+      出處：材料/W7-主管報告節錄.txt（「我在家把變頻冷氣從冷氣切成暖氣，只看了遙控器畫面，還是不確定有沒有切換成功。」）。
+      圖是線稿，不是照片：家電照片沒有提供。
+    </aside>
+  </section>
+
+  <!-- 2 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">02　去問（第一輪）</div>
+      <div class="pno">2 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="fragment" data-fragment-index="0">
+        <p class="quote sm" style="font-size:46px;">我原本以為，只要看遙控器畫面，就能確認暖氣切換。</p>
+      </div>
+
+      <div style="height:2px; background:var(--ink); opacity:.18; margin:38px 0;"></div>
+
+      <div class="fragment" data-fragment-index="1">
+        <p class="lbl">小安說</p>
+        <p class="quote" style="margin-top:12px; font-size:46px;">「其實我心裡最怕的是冷氣主機直接壞掉，<br>如果不是電池問題那就大條了，<br>到時候維修費不知道又要花多少錢。」</p>
+      </div>
+
+      <p class="fragment" data-fragment-index="2" style="font-size:40px; margin:28px 0 0; font-weight:700; border-top:2px solid var(--ink); padding-top:16px;">
+        差別：我怕的是<span class="hl">看不出來</span>，小安怕的是<span class="hl">壞掉、要花錢</span>。
+      </p>
+    </div>
+
+    <div class="ft"><span>去問　AI 扮的小安</span><span>W7 島上（實際走過）</span></div>
+    <aside class="notes">
+      講稿（約 25 秒）：「第一輪，我在島上問 AI 扮的小安。我原本以為，只要看遙控器畫面，就能確認暖氣切換。小安最怕的是主機直接壞掉，如果不是電池問題那就大條了，維修費不知道又要花多少錢。我怕的是看不出來，小安怕的是壞掉、要花錢。」
+      出處：材料/W7-設計開發報告節錄.txt 行 2，逐字。
+      「差別」那一行是我照兩邊的原話收的，上台前請用自己的話確認。
+    </aside>
+  </section>
+
+  <!-- 3 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">03　去問、給他用（第二輪）</div>
+      <div class="pno">3 / 7</div>
+    </div>
+
+    <div class="main">
+      <h1 class="t" style="margin-bottom:18px;">阿衡推翻了我什麼</h1>
+
+      <div class="fragment" data-fragment-index="0">
+        <p class="lbl">第二輪的四格分鏡（模擬版）</p>
+        <div class="board row4" style="margin-top:12px;">
+          <div class="panel">
+            <span class="pn">1</span><span class="mk">○</span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="16" r="7"/><path d="M18 23v18M18 41l-6 14M18 41l6 14M18 29l-7 9M18 29l7 9"/>
+              <rect x="40" y="14" width="18" height="38" rx="4"/><rect x="44" y="20" width="10" height="12" rx="2"/><circle cx="49" cy="42" r="3"/>
+            </svg>
+            <p class="pl">一回家就按</p>
+          </div>
+          <div class="panel">
+            <span class="pn">2</span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="10" y="24" width="36" height="18" rx="3"/><path d="M48 30h6v6h-6"/><rect x="15" y="28" width="9" height="10" rx="1"/>
+            </svg>
+            <p class="pl">判定是電池</p>
+            <div class="stamp fragment" data-fragment-index="2">推翻</div>
+          </div>
+          <div class="panel">
+            <span class="pn">3</span><span class="mk">？</span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="20" y="6" width="24" height="52" rx="5"/><rect x="25" y="12" width="14" height="16" rx="2"/><path d="M28 20h8"/><circle cx="32" cy="44" r="4"/>
+            </svg>
+            <p class="pl">只亮電池圖示</p>
+          </div>
+          <div class="panel">
+            <span class="pn">4</span><span class="mk">○</span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="12" width="36" height="14" rx="4"/><path d="M8 26h28"/>
+              <path d="M46 16c4 4 4 8 0 12"/><path d="M52 12c6 6 6 14 0 20"/>
+            </svg>
+            <p class="pl">換電池再按</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment" data-fragment-index="1" style="margin-top:26px;">
+        <p class="lbl">阿衡說</p>
+        <p class="quote sm" style="margin-top:10px;">「第二格怎麼直接認定是電池？<br>我上次遙控器亮著，只是站門口沒對到吧。」</p>
+      </div>
+
+      <p class="fragment" data-fragment-index="3" style="font-size:40px; margin:22px 0 0; font-weight:700;">
+        被推翻的：<span class="mark">按了沒反應，就一定是電池。</span>
+      </p>
+    </div>
+
+    <div class="ft"><span>W8　阿衡</span><span>圖為模擬分鏡線稿</span></div>
+    <aside class="notes">
+      講稿（約 25 秒）：「第二輪的模擬以四格分鏡呈現阿衡的反應。他在第二格打叉，說：『第二格怎麼直接認定是電池？我上次遙控器亮著，只是站門口沒對到吧。』被推翻的是：按了沒反應，就一定是電池。」
+      原話出處：材料/W8-研究員手冊節錄.txt 第 4 步；材料/W8-冷氣命令有沒有到-模擬逐字稿.txt 第四段。引文逐字摘自這次的 AI 模擬訪談。
+      圈、叉、問號是模擬裡阿衡的標記（第 1 格圈、第 2 格叉、第 3 格問號、第 4 格圈），出處：W8 模擬逐字稿第四段。
+    </aside>
+  </section>
+
+  <!-- 4 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">04　給他用（第三輪）</div>
+      <div class="pno">4 / 7</div>
+    </div>
+
+    <div class="main">
+      <h1 class="t" style="margin-bottom:12px;">我替冷氣裡的 AI 開口之後</h1>
+
+      <div class="board row4" style="margin-top:10px;">
+        <div class="panel fragment lit" data-fragment-index="0">
+          <span class="pn">1</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10a15 15 0 1 0 0 26 17 17 0 0 1 0-26z"/>
+            <rect x="38" y="26" width="16" height="30" rx="4"/><rect x="42" y="31" width="8" height="10" rx="2"/>
+          </svg>
+          <p class="pl">夜裡調小風</p>
+        </div>
+        <div class="panel fragment lit" data-fragment-index="1">
+          <span class="pn">2</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="8" width="40" height="14" rx="4"/><path d="M10 22h32"/>
+            <rect x="22" y="34" width="20" height="26" rx="4"/><rect x="26" y="38" width="12" height="10" rx="2"/>
+            <circle cx="52" cy="44" r="4"/><circle cx="52" cy="32" r="4"/>
+          </svg>
+          <p class="pl">分開兩種提示</p>
+        </div>
+        <div class="panel fragment" data-fragment-index="2">
+          <span class="pn">3</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="20" width="40" height="14" rx="4"/>
+            <path d="M12 34h32"/>
+            <circle cx="42" cy="27" r="3" fill="currentColor" stroke="none"/>
+            <path d="M52 22h6M52 27h8M52 32h6"/>
+          </svg>
+          <p class="pl">機身運轉燈短亮</p>
+        </div>
+        <div class="panel fragment" data-fragment-index="5">
+          <span class="pn">4</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 14h18a6 6 0 0 1 6 6v30a6 6 0 0 0-6-6H8z"/>
+            <path d="M56 14H38a6 6 0 0 0-6 6v30a6 6 0 0 1 6-6h18z"/>
+          </svg>
+          <p class="pl">看懂就繼續看書</p>
+        </div>
+      </div>
+
+      <div class="fragment" data-fragment-index="3" style="margin-top:16px;">
+        <p class="lbl">我替冷氣裡的 AI 說</p>
+        <p style="margin:6px 0 0; font-size:36px; line-height:1.42;">「剛才那次小風指令，室內機已收到。遙控器的電量偏低，這是另外一個提醒。」</p>
+      </div>
+
+      <div class="fragment" data-fragment-index="4" style="margin-top:16px;">
+        <p class="lbl">她的第一句</p>
+        <p class="quote" style="margin-top:6px; font-size:42px;">「你說收到，那現在真的變小風了嗎？收到跟改完是同一件事嗎？」</p>
+      </div>
+
+      <p class="fragment" data-fragment-index="6" style="font-size:38px; line-height:1.45; margin:18px 0 0; border-top:2px solid var(--ink); padding-top:14px;">
+        差最多的一列：她要的不是「收到了」，<span class="hl">是「真的改好了」</span>。
+      </p>
+    </div>
+
+    <div class="ft"><span>W9　阿梅</span><span>圖為模擬分鏡線稿</span></div>
+    <aside class="notes">
+      講稿（約 25 秒）：「第三輪也是模擬，角色阿梅。我替冷氣裡的 AI 開口：『剛才那次小風指令，室內機已收到。遙控器的電量偏低，這是另外一個提醒。』她的第一句是：『你說收到，那現在真的變小風了嗎？收到跟改完是同一件事嗎？』她要的不是收到了，是確定真的改好了。」
+      原話出處：材料/W9-研究員手冊節錄.txt 第 4 步；材料/W9-變頻冷氣-第三輪模擬逐字稿.txt 第四段。逐字。
+      這頁的畫面與引文來自 AI 模擬訪談及其分鏡。
+      「差最多的一列」出處：W9 研究員手冊第 8 步（第三輪阿梅要確認風量真的改了）。
+    </aside>
+  </section>
+
+  <!-- 5 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">05　說清楚、想辦法</div>
+      <div class="pno">5 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="cluster">
+        <div class="q fragment" data-fragment-index="0">小安：「…維修費不知道又要花多少錢。」</div>
+        <div class="q fragment" data-fragment-index="1">阿衡：「…只是站門口沒對到吧。」</div>
+        <div class="q fragment" data-fragment-index="2">阿梅：「收到跟改完是同一件事嗎？」</div>
+      </div>
+
+      <div class="fragment" data-fragment-index="3" style="margin-top:26px;">
+        <h1 class="t" style="margin-top:8px;">夜間坐在原位的人，<br>需要安靜確認室內機是否已套用操作。</h1>
+      </div>
+
+      <p class="hmw fragment" data-fragment-index="4" style="font-size:50px; margin-top:24px;">我們可以怎麼讓同住的人，<br><span class="u">在原位安靜確認冷氣已套用的實際風量</span>？</p>
+    </div>
+
+    <div class="ft"><span>說清楚、想辦法</span><span>三輪放在一起看</span></div>
+    <aside class="notes">
+      講稿（約 25 秒）：「三輪放在一起，小安怕維修費，阿衡怕沒對到，阿梅問收到跟改完是不是同一件事。夜間坐在原位的人，需要安靜確認室內機是否已套用操作。所以我們可以怎麼讓同住的人，在原位安靜確認冷氣已套用的實際風量？」
+      三句原話出處：W7 設計開發報告行 2、W8 逐字稿第四段、W9 逐字稿第四段。前兩句有刪節，用「…」標。
+      洞見與「我們可以怎麼」是 2026-12-15 校稿時定下的句子，沒有加引號，是我的判斷。
+    </aside>
+  </section>
+
+  <!-- 6 -->
+  <section class="pg has-grid" data-auto-animate>
+    <div class="hd">
+      <div class="tag">06　回頭看</div>
+      <div class="pno">6 / 7</div>
+    </div>
+
+    <div class="main">
+      <h1 class="t" style="margin-bottom:20px;">三輪下來，我會了什麼</h1>
+
+      <div class="roles">
+        <div class="role fragment" data-fragment-index="0">
+          <div class="rn">夢想家</div>
+          <div>
+            <p class="rt">我會從一個人寫下的字，問出他真正怕的是什麼。</p>
+            <p class="re">證據：第三輪模擬第 3 段，指著「怕吵醒」一路問為什麼。</p>
+          </div>
+        </div>
+        <div class="role fragment" data-fragment-index="1">
+          <div class="rn">設計師</div>
+          <div>
+            <p class="rt">我會把兩件常被混在一起的事分開命名。</p>
+            <p class="re">證據：第二輪模擬第 7 步，低電量留在遙控器、收到提示放室內機。</p>
+          </div>
+        </div>
+        <div class="role fragment" data-fragment-index="2">
+          <div class="rn">工匠</div>
+          <div>
+            <p class="rt">我會做一個能操作的雛形，讓別人試到壞掉的地方。</p>
+            <p class="re">證據：第一輪島上，小安換電池、用冷氣恢復確認主機沒壞。</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="note" style="font-size:35px; margin-top:16px;">上一版四格分鏡（第 7 頁改第 3 格）</p>
+    </div>
+
+    <div class="grid-anchor">
+      <div class="board row4">
+        <div class="panel" data-id="g1">
+          <span class="pn">1</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10a15 15 0 1 0 0 26 17 17 0 0 1 0-26z"/>
+            <rect x="38" y="26" width="16" height="30" rx="4"/><rect x="42" y="31" width="8" height="10" rx="2"/>
+          </svg>
+          <p class="pl">夜裡調小風</p>
+        </div>
+        <div class="panel" data-id="g2">
+          <span class="pn">2</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="8" width="40" height="14" rx="4"/><path d="M10 22h32"/>
+            <rect x="22" y="34" width="20" height="26" rx="4"/><rect x="26" y="38" width="12" height="10" rx="2"/>
+            <circle cx="52" cy="44" r="4"/><circle cx="52" cy="32" r="4"/>
+          </svg>
+          <p class="pl">分開兩種提示</p>
+        </div>
+        <div class="panel" data-id="g3">
+          <span class="pn">3</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="20" width="40" height="14" rx="4"/>
+            <path d="M12 34h32"/>
+            <circle cx="42" cy="27" r="3" fill="currentColor" stroke="none"/>
+            <path d="M52 22h6M52 27h8M52 32h6"/>
+          </svg>
+          <p class="pl">機身運轉燈短亮</p>
+        </div>
+        <div class="panel" data-id="g4">
+          <span class="pn">4</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 14h18a6 6 0 0 1 6 6v30a6 6 0 0 0-6-6H8z"/>
+            <path d="M56 14H38a6 6 0 0 0-6 6v30a6 6 0 0 1 6-6h18z"/>
+          </svg>
+          <p class="pl">看懂就繼續看書</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>回頭看　三輪</span><span>W9 第三輪</span></div>
+    <aside class="notes">
+      講稿（約 25 秒）：「三輪下來，我當過夢想家、設計師、工匠。夢想家：我會從一個人寫下的字，問出他真正怕的是什麼，第三輪指著『怕吵醒』一路問為什麼。設計師：我會把兩件常混在一起的事分開命名，第二輪把低電量和收到提示拆開。工匠：我會做一個能操作的雛形讓別人試，第一輪小安換電池、用冷氣恢復確認主機沒壞。」
+      三個角色與證據出處：材料/W9-研究員手冊節錄.txt 最後一行「三輪回頭看」。三個證據來自不同輪。
+      角色那三句是我照手冊收成的，沒有引號；上台前可以換成自己的說法。
+      下方是上一版四格分鏡，第 3 格還是機身運轉燈短亮；第 7 頁只改那一格。
+    </aside>
+  </section>
+
+  <!-- 7 -->
+  <section class="pg has-grid" data-auto-animate>
+    <div class="hd">
+      <div class="tag">07　回頭修改</div>
+      <div class="pno">7 / 7</div>
+    </div>
+
+    <div class="main">
+      <h1 class="t" style="margin-bottom:12px;">我改了第 <span class="mark">3</span> 格</h1>
+
+      <div class="two">
+        <div>
+          <p class="v"><span class="k2">原本</span>機身運轉燈短亮。</p>
+          <p class="v" style="margin-top:10px;"><span class="k2">改成</span>遙控器短暫顯示「已切小風」；沒收到回報就顯示「尚未確認」。</p>
+        </div>
+        <div>
+          <p class="v"><span class="k2">為什麼</span>她說「我現在坐在沙發，沒在看機身。」她坐在沙發，注意力在手上的遙控器。</p>
+        </div>
+      </div>
+
+      <div class="fragment next" data-fragment-index="0" style="margin-top:14px;">
+        <p class="k">主管的下一步</p>
+        <p class="v" style="font-size:35px; font-weight:700;">找一位和家人同住、晚上常調冷氣風量的人，坐在平常的位置試用遙控器原型；看對方能不能一眼分清「已切小風」和「尚未確認」，以及看完後還會不會再按一次。</p>
+        <p class="v" style="font-size:35px; margin-top:10px; color:var(--dim);">這一場試用是下一步的驗證構想，本次不進行真人訪談。</p>
+      </div>
+    </div>
+
+    <div class="grid-anchor">
+      <div class="board row4">
+        <div class="panel" data-id="g1">
+          <span class="pn">1</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10a15 15 0 1 0 0 26 17 17 0 0 1 0-26z"/>
+            <rect x="38" y="26" width="16" height="30" rx="4"/><rect x="42" y="31" width="8" height="10" rx="2"/>
+          </svg>
+          <p class="pl">夜裡調小風</p>
+        </div>
+        <div class="panel" data-id="g2">
+          <span class="pn">2</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="8" width="40" height="14" rx="4"/><path d="M10 22h32"/>
+            <rect x="22" y="34" width="20" height="26" rx="4"/><rect x="26" y="38" width="12" height="10" rx="2"/>
+            <circle cx="52" cy="44" r="4"/><circle cx="52" cy="32" r="4"/>
+          </svg>
+          <p class="pl">分開兩種提示</p>
+        </div>
+        <div class="panel changed" data-id="g3">
+          <span class="pn">3</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="20" y="6" width="24" height="52" rx="5"/><rect x="25" y="12" width="14" height="16" rx="2"/>
+            <path d="M28 20h8M28 24h5"/><circle cx="32" cy="44" r="4"/>
+          </svg>
+          <p class="pl">遙控器顯示結果</p>
+        </div>
+        <div class="panel" data-id="g4">
+          <span class="pn">4</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 14h18a6 6 0 0 1 6 6v30a6 6 0 0 0-6-6H8z"/>
+            <path d="M56 14H38a6 6 0 0 0-6 6v30a6 6 0 0 1 6-6h18z"/>
+          </svg>
+          <p class="pl">看懂就繼續看書</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>回頭修改　第 3 格</span><span>下一步的驗證構想</span></div>
+    <aside class="notes">
+      講稿（約 25 秒）：「我改了第三格：原本是機身運轉燈短亮，她說『我現在坐在沙發，沒在看機身』。改成遙控器短暫顯示『已切小風』，沒收到回報就顯示『尚未確認』。下一步，找一位同住、晚上常調風量的人，坐在原位試用遙控器原型，看能不能一眼分清這兩種顯示。這一場試用是驗證構想，本次不進行真人訪談。」
+      「為什麼」出處：材料/W9-變頻冷氣-第三輪模擬逐字稿.txt 第四段，逐字；後面那句改成「她坐在沙發，注意力在手上的遙控器」，不加「她不會抬頭」這種判斷。
+      原本那一格出處：材料/W9-研究員手冊節錄.txt 第 6–7 步（原本第 3 格是機身短亮）。
+      主管的下一步是 2026-12-15 已核准的補答，出處：材料/上台被問的兩題.md 第二題。
+    </aside>
+  </section>
+
+</div></div>
+<script src="reveal/dist/reveal.js"></script>
+<script src="reveal/dist/plugin/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width:1600, height:900, margin:0, hash:true,
+    center:false, controls:false, progress:false,
+    transition:'fade', transitionSpeed:'fast',
+    autoAnimateDuration:0.9, autoAnimateEasing:'cubic-bezier(.6,.05,.2,1)',
+    plugins:[RevealNotes]
+  });
+</script>
+</body>
+</html>
